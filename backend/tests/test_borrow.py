@@ -91,3 +91,8 @@ def test_return_book_twice(client):
     # second return should fail
     second = client.post(f"/borrow/return/{borrow['id']}")
     assert second.status_code == 400
+
+def test_get_borrow_not_found(client):
+    fake_id = "000000000000000000000000"
+    res = client.get(f"/borrow/{fake_id}")
+    assert res.status_code == 404

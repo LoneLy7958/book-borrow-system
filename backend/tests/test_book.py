@@ -13,3 +13,18 @@ def test_get_books(client):
     res = client.get("/books")
     assert res.status_code == 200
     assert isinstance(res.json(), list)
+
+def test_get_books_list(client):
+    # create book
+    client.post("/books", json={
+        "title": "List Book",
+        "author": "Author",
+        "total_quantity": 3
+    })
+
+    res = client.get("/books")
+    assert res.status_code == 200
+
+    data = res.json()
+    assert isinstance(data, list)
+    assert len(data) >= 1
