@@ -1,9 +1,18 @@
-from datetime import datetime
+from passlib.context import CryptContext
 
-def user_model(user: dict) -> dict:
+pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
+
+def hash_password(password: str) -> str:
+    return pwd_context.hash(password)
+
+def verify_password(password: str, hashed: str) -> bool:
+    return pwd_context.verify(password, hashed)
+
+
+def user_model(data: dict):
     return {
-        "name": user.get("name"),
-        "email": user.get("email"),
-        "role": user.get("role", "member"),
-        "created_at": datetime.utcnow()
+        "name": data["name"],
+        "email": data["email"],
+        "password": hash_password(data["password"]),
+        "role": data.get("role", "user")
     }
