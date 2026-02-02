@@ -1,17 +1,17 @@
-version: "3.9"
-
 services:
   backend:
     build: ./backend
-    ports:
-      - "8000:8000"
+    container_name: book-borrow-system-backend
     env_file:
       - ./backend/.env
+    ports:
+      - "8000:8000"
     depends_on:
       - mongodb
 
   mongodb:
     image: mongo:6
+    container_name: book-borrow-system-mongodb
     ports:
       - "27017:27017"
     volumes:
